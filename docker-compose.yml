@@ -1,0 +1,42 @@
+# Run everything with:  docker compose up --build
+# Then open http://localhost:8080
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: checkers
+      MYSQL_USER: checkers
+      MYSQL_PASSWORD: checkers
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      # Connect over TCP so the check only passes once MySQL accepts network connections.
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build: ./backend
+    image: checkers-backend:latest
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/checkers?allowPublicKeyRetrieval=true&useSSL=false
+      DB_USER: checkers
+      DB_PASSWORD: checkers
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: on-failure
+
+  frontend:
+    build: ./frontend
+    image: checkers-frontend:latest
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql-data:
