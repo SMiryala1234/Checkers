@@ -15,11 +15,10 @@ import java.util.Optional;
 public class GameRepository {
 
     private static final String SELECT_GAME =
-            "SELECT id, mode, status, current_turn, board, quiet_turns, move_count FROM games WHERE id = ?";
+            "SELECT id, status, current_turn, board, quiet_turns, move_count FROM games WHERE id = ?";
 
     private static final RowMapper<Game> GAME_MAPPER = (rs, rowNum) -> new Game(
             rs.getString("id"),
-            Game.Mode.valueOf(rs.getString("mode")),
             Board.fromString(rs.getString("board")),
             Color.valueOf(rs.getString("current_turn")),
             Game.Status.valueOf(rs.getString("status")),
@@ -33,9 +32,9 @@ public class GameRepository {
     }
 
     public void insert(Game game) {
-        jdbc.update("INSERT INTO games (id, mode, status, current_turn, board, quiet_turns, move_count) "
-                        + "VALUES (?, ?, ?, ?, ?, ?, ?)",
-                game.getId(), game.getMode().name(), game.getStatus().name(), game.getTurn().name(),
+        jdbc.update("INSERT INTO games (id, status, current_turn, board, quiet_turns, move_count) "
+                        + "VALUES (?, ?, ?, ?, ?, ?)",
+                game.getId(), game.getStatus().name(), game.getTurn().name(),
                 game.getBoard().toString(), game.getQuietTurns(), game.getMoveCount());
     }
 

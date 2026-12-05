@@ -62,11 +62,10 @@ button {
   color: var(--muted);
 }
 
-.start-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
+.btn.btn-big {
+  padding: 16px 64px;
+  font-size: 20px;
+  border-radius: 12px;
 }
 
 /* ---------- Buttons ---------- */
@@ -131,12 +130,6 @@ button {
   background: var(--panel);
   border: 1px solid var(--panel-border);
   border-radius: 14px;
-}
-
-.mode {
-  margin: -6px 0 4px;
-  color: var(--muted);
-  font-size: 14px;
 }
 
 .status {

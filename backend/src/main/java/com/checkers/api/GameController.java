@@ -1,6 +1,5 @@
 package com.checkers.api;
 
-import com.checkers.game.Game;
 import com.checkers.game.Square;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -21,9 +20,6 @@ import java.util.Map;
 @RequestMapping("/api")
 public class GameController {
 
-    public record CreateGameRequest(Game.Mode mode) {
-    }
-
     public record MoveRequest(List<Square> path) {
     }
 
@@ -37,9 +33,8 @@ public class GameController {
 
     @PostMapping("/games")
     @ResponseStatus(HttpStatus.CREATED)
-    public GameView create(@RequestBody(required = false) CreateGameRequest request) {
-        Game.Mode mode = request == null || request.mode() == null ? Game.Mode.AI : request.mode();
-        return service.create(mode);
+    public GameView create() {
+        return service.create();
     }
 
     @GetMapping("/games/{id}")

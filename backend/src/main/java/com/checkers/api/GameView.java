@@ -12,7 +12,6 @@ import java.util.List;
  */
 public record GameView(
         String id,
-        Game.Mode mode,
         Game.Status status,
         Color turn,
         List<String> board,

@@ -98,7 +98,7 @@ class RulesTest {
                 "...l....",
                 "..d.....",
                 EMPTY_ROW, EMPTY_ROW);
-        Game game = new Game("g", Game.Mode.LOCAL, board, Color.DARK, Game.Status.ONGOING, 0, 0);
+        Game game = new Game("g", board, Color.DARK, Game.Status.ONGOING, 0, 0);
         game.play(game.legalMoves().get(0));
         assertEquals(Game.Status.DARK_WON, game.getStatus());
         assertTrue(game.legalMoves().isEmpty());
@@ -113,7 +113,7 @@ class RulesTest {
                 "...d....",
                 EMPTY_ROW, EMPTY_ROW, EMPTY_ROW, EMPTY_ROW,
                 "......d.");
-        Game game = new Game("g", Game.Mode.LOCAL, board, Color.DARK, Game.Status.ONGOING, 0, 0);
+        Game game = new Game("g", board, Color.DARK, Game.Status.ONGOING, 0, 0);
         Move quiet = game.findLegalMove(List.of(sq(7, 6), sq(6, 5)));
         game.play(quiet);
         assertEquals(Game.Status.DARK_WON, game.getStatus());
@@ -125,15 +125,23 @@ class RulesTest {
                 ".L......",
                 EMPTY_ROW, EMPTY_ROW, EMPTY_ROW, EMPTY_ROW, EMPTY_ROW, EMPTY_ROW,
                 "......D.");
-        Game game = new Game("g", Game.Mode.LOCAL, board, Color.DARK, Game.Status.ONGOING,
+        Game game = new Game("g", board, Color.DARK, Game.Status.ONGOING,
                 Rules.DRAW_AFTER_QUIET_TURNS - 1, 79);
         game.play(game.legalMoves().get(0));
         assertEquals(Game.Status.DRAW, game.getStatus());
     }
 
     @Test
+    void resigningGivesTheWinToTheOtherPlayer() {
+        Game game = Game.start("g");
+        game.resign(); // Dark is to move, so Dark resigns
+        assertEquals(Game.Status.LIGHT_WON, game.getStatus());
+        assertTrue(game.legalMoves().isEmpty());
+    }
+
+    @Test
     void illegalPathIsRejected() {
-        Game game = Game.start("g", Game.Mode.LOCAL);
+        Game game = Game.start("g");
         // Sideways / two squares forward without a capture.
         assertEquals(null, game.findLegalMove(List.of(sq(5, 0), sq(3, 2))));
         assertEquals(null, game.findLegalMove(List.of(sq(5, 0), sq(5, 2))));

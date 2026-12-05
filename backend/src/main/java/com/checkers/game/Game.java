@@ -5,21 +5,17 @@ import java.util.List;
 /** One game: the board, whose turn it is and whether it is over. Plain Java, no Spring or SQL. */
 public class Game {
 
-    public enum Mode { AI, LOCAL }
-
     public enum Status { ONGOING, DARK_WON, LIGHT_WON, DRAW }
 
     private final String id;
-    private final Mode mode;
     private Board board;
     private Color turn;
     private Status status;
     private int quietTurns;   // turns in a row with no capture and no promotion
     private int moveCount;
 
-    public Game(String id, Mode mode, Board board, Color turn, Status status, int quietTurns, int moveCount) {
+    public Game(String id, Board board, Color turn, Status status, int quietTurns, int moveCount) {
         this.id = id;
-        this.mode = mode;
         this.board = board;
         this.turn = turn;
         this.status = status;
@@ -27,8 +23,8 @@ public class Game {
         this.moveCount = moveCount;
     }
 
-    public static Game start(String id, Mode mode) {
-        return new Game(id, mode, Board.initial(), Color.DARK, Status.ONGOING, 0, 0);
+    public static Game start(String id) {
+        return new Game(id, Board.initial(), Color.DARK, Status.ONGOING, 0, 0);
     }
 
     public List<Move> legalMoves() {
@@ -59,12 +55,12 @@ public class Game {
         }
     }
 
-    public void resign(Color loser) {
-        status = loser == Color.DARK ? Status.LIGHT_WON : Status.DARK_WON;
+    /** The player whose turn it is gives up. */
+    public void resign() {
+        status = turn == Color.DARK ? Status.LIGHT_WON : Status.DARK_WON;
     }
 
     public String getId() { return id; }
-    public Mode getMode() { return mode; }
     public Board getBoard() { return board; }
     public Color getTurn() { return turn; }
     public Status getStatus() { return status; }

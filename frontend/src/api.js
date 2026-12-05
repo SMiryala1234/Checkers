@@ -13,7 +13,7 @@ async function request(method, url, body) {
   return data;
 }
 
-export const createGame = (mode) => request('POST', '/api/games', { mode });
+export const createGame = () => request('POST', '/api/games');
 export const getGame = (id) => request('GET', `/api/games/${id}`);
 export const playMove = (id, path) => request('POST', `/api/games/${id}/moves`, { path });
 export const resign = (id) => request('POST', `/api/games/${id}/resign`);

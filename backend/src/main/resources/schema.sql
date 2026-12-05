@@ -2,7 +2,6 @@
 
 CREATE TABLE IF NOT EXISTS games (
     id           VARCHAR(36) PRIMARY KEY,
-    mode         VARCHAR(10) NOT NULL,          -- AI or LOCAL
     status       VARCHAR(20) NOT NULL,          -- ONGOING, DARK_WON, LIGHT_WON, DRAW
     current_turn VARCHAR(5)  NOT NULL,          -- DARK or LIGHT
     board        CHAR(64)    NOT NULL,          -- 64 squares, row by row: . d D l L
