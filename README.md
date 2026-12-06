@@ -40,11 +40,11 @@ The frontend sends a move. The backend checks it against the rules, saves it, an
 
 | Part | Time |
 |---|---|
-| Planning | _fill in_ |
-| Backend | _fill in_ |
-| Frontend | _fill in_ |
-| Docker, Kubernetes | _fill in_ |
-| Total | _fill in_ |
+| Planning |10m|
+| Backend | 1.5 hrs |
+| Frontend | 40m |
+| Docker, Kubernetes | 20m |
+| Total | 2 hrs 40m |
 
 ## AI usage
 
