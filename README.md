@@ -48,4 +48,4 @@ The frontend sends a move. The backend checks it against the rules, saves it, an
 
 ## AI usage
 
-Built with Claude Code (Anthropic). I chose the game, stack and scope, and reviewed and tested the result. Transcripts are in [`transcripts/`](transcripts/).
+Used ChatGPT. Transcripts are in [`transcripts/`](transcripts/).
