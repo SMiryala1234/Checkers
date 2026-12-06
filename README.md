@@ -1,6 +1,6 @@
 # Checkers
 
-Classic American checkers in the browser, for two players sharing one screen.
+Checkers in the browser, for two players sharing one screen.
 
 **Stack:** Java 21 + Spring Boot (backend) · MySQL 8 (database) · React + Vite (frontend) · Docker Compose and Kubernetes (infrastructure)
 
