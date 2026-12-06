@@ -48,4 +48,4 @@ The frontend sends a move. The backend checks it against the rules, saves it, an
 
 ## AI usage
 
-Used ChatGPT. Transcripts are in [`transcripts/`](transcripts/).
+Used ChatGPT for assistance. Transcripts are in [`transcripts/`](transcripts/).
