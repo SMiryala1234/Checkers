@@ -15,7 +15,6 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 import java.util.Map;
 
-/** The REST API. Handlers only translate HTTP to service calls. */
 @RestController
 @RequestMapping("/api")
 public class GameController {
@@ -55,7 +54,6 @@ public class GameController {
         return service.resign(id);
     }
 
-    /** Used by Kubernetes: the pod only receives traffic once it can reach the database. */
     @GetMapping("/health")
     public Map<String, String> health() {
         jdbc.queryForObject("SELECT 1", Integer.class);

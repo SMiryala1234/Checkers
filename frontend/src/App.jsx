@@ -11,7 +11,6 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  // Resume the last game after a page refresh.
   useEffect(() => {
     const savedId = localStorage.getItem(SAVED_GAME_KEY);
     if (!savedId) {
@@ -25,7 +24,6 @@ export default function App() {
       .finally(() => setLoading(false));
   }, []);
 
-  // Runs one API call and shows its result (or its error message).
   async function run(action) {
     setBusy(true);
     setError('');
@@ -149,7 +147,6 @@ function countPieces(board, letter) {
   return board.join('').toLowerCase().split(letter).length - 1;
 }
 
-/** "c3-d4" or "c3xe5xg7" -> list of squares, used to highlight the last move. */
 function parseNotation(text) {
   if (!text) return null;
   return text.split(/[-x]/).map((name) => ({ row: 8 - Number(name[1]), col: FILES.indexOf(name[0]) }));

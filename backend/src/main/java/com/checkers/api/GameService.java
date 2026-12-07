@@ -12,7 +12,6 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 import java.util.UUID;
 
-/** Connects the game rules to the database. Each public method is one database transaction. */
 @Service
 public class GameService {
 
@@ -56,7 +55,6 @@ public class GameService {
         return view(game);
     }
 
-    /** Loads and locks the game, and rejects the request if the game has already ended. */
     private Game loadOngoing(String id) {
         Game game = repository.findForUpdate(id).orElseThrow(GameService::notFound);
         if (game.getStatus() != Game.Status.ONGOING) {

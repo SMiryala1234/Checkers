@@ -1,5 +1,3 @@
-// Small wrapper around fetch for the four backend endpoints.
-
 async function request(method, url, body) {
   const response = await fetch(url, {
     method,

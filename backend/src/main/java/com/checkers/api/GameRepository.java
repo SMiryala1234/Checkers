@@ -10,7 +10,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
-/** All SQL lives here. Plain JdbcTemplate, no ORM. */
 @Repository
 public class GameRepository {
 
@@ -49,10 +48,6 @@ public class GameRepository {
         return jdbc.query(SELECT_GAME, GAME_MAPPER, id).stream().findFirst();
     }
 
-    /**
-     * Same as find, but locks the row until the transaction ends, so two requests
-     * (e.g. two browser tabs) can never play a move on the same game at the same time.
-     */
     public Optional<Game> findForUpdate(String id) {
         return jdbc.query(SELECT_GAME + " FOR UPDATE", GAME_MAPPER, id).stream().findFirst();
     }

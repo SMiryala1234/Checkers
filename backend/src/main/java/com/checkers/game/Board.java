@@ -4,11 +4,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- * The 8x8 board stored as 64 characters, row by row:
- * '.' empty, 'd' dark man, 'D' dark king, 'l' light man, 'L' light king.
- * The same 64-character string is what gets saved in the database.
- */
 public final class Board {
 
     public static final char EMPTY = '.';
@@ -19,7 +14,6 @@ public final class Board {
         this.cells = cells;
     }
 
-    /** Standard starting position: 12 pieces each on the dark squares of the first three rows. */
     public static Board initial() {
         char[] cells = new char[64];
         Arrays.fill(cells, EMPTY);
@@ -40,12 +34,10 @@ public final class Board {
         return new Board(text.toCharArray());
     }
 
-    /** Convenience for tests: eight 8-character rows, top to bottom. */
     public static Board fromRows(String... rows) {
         return fromString(String.join("", rows));
     }
 
-    /** Pieces only ever stand on the dark squares. */
     public static boolean isPlayable(int row, int col) {
         return (row + col) % 2 == 1;
     }
@@ -62,7 +54,6 @@ public final class Board {
         return new Board(cells.clone());
     }
 
-    /** The board as 8 strings of 8 characters, which is what the frontend draws. */
     public List<String> rows() {
         List<String> rows = new ArrayList<>(8);
         for (int row = 0; row < 8; row++) {
@@ -79,7 +70,6 @@ public final class Board {
         return total;
     }
 
-    /** Which side a piece belongs to, or null for an empty square. */
     public static Color colorOf(char piece) {
         return switch (piece) {
             case 'd', 'D' -> Color.DARK;

@@ -1,4 +1,3 @@
-# Spring Boot API. It keeps no state in memory (everything is in MySQL), so it can run as 2 replicas.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -16,7 +15,7 @@ spec:
       containers:
         - name: backend
           image: checkers-backend:latest
-          imagePullPolicy: IfNotPresent   # use the image built locally by docker compose build
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8081
           env:
@@ -28,14 +27,12 @@ spec:
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef: { name: mysql-credentials, key: password }
-          # Only send traffic once the app is up AND can reach the database.
           readinessProbe:
             httpGet:
               path: /api/health
               port: 8081
             initialDelaySeconds: 10
             periodSeconds: 5
-          # Restart the container if the process stops accepting connections.
           livenessProbe:
             tcpSocket:
               port: 8081

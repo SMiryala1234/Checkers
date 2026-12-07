@@ -7,23 +7,14 @@ const includesSquare = (list, square) => list.some((s) => sameSquare(s, square))
 const startsWith = (move, prefix) =>
   prefix.every((square, i) => move.path[i] && sameSquare(move.path[i], square));
 
-/**
- * Draws the board and lets the player build a move by clicking squares.
- * The board knows nothing about the rules: it only offers moves from `legalMoves`,
- * which the server sends with every game state.
- */
 export default function Board({ board, legalMoves, lastMove, disabled, onMove }) {
-  // The squares clicked so far for the move being built: [] = nothing selected,
-  // [from] = piece selected, [from, a, ...] = in the middle of a multi-jump.
   const [path, setPath] = useState([]);
 
-  // A new position from the server clears any half-built move.
   useEffect(() => setPath([]), [legalMoves]);
 
   const movablePieces = disabled ? [] : legalMoves.map((m) => m.path[0]);
   const candidates = path.length ? legalMoves.filter((m) => startsWith(m, path)) : [];
   const targets = candidates.map((m) => m.path[path.length]).filter(Boolean);
-  // Pieces already jumped during a multi-jump that is still being entered.
   const jumpedSoFar = candidates.length ? candidates[0].captures.slice(0, path.length - 1) : [];
 
   function handleClick(square) {
@@ -36,7 +27,7 @@ export default function Board({ board, legalMoves, lastMove, disabled, onMove })
         setPath([]);
         onMove(complete.path);
       } else {
-        setPath(next); // multi-jump continues: wait for the next landing square
+        setPath(next);
       }
       return;
     }
@@ -48,7 +39,6 @@ export default function Board({ board, legalMoves, lastMove, disabled, onMove })
     setPath([]);
   }
 
-  // What to draw on a square: during a multi-jump the piece is shown where it currently stands.
   function pieceAt(row, col) {
     const square = { row, col };
     if (path.length > 1) {

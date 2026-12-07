@@ -6,10 +6,6 @@ import com.checkers.game.Move;
 
 import java.util.List;
 
-/**
- * What the frontend receives after every request. {@code legalMoves} is computed by the server,
- * so the frontend never needs its own copy of the rules.
- */
 public record GameView(
         String id,
         Game.Status status,

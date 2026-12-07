@@ -76,7 +76,6 @@ class RulesTest {
 
     @Test
     void reachingTheFarRowCrownsAndEndsTheTurn() {
-        // After jumping to the far row the new king could jump again, but crowning ends the move.
         Board board = Board.fromRows(
                 EMPTY_ROW,
                 "..l.l...",
@@ -106,7 +105,6 @@ class RulesTest {
 
     @Test
     void blockedPlayerLoses() {
-        // Light's only man (b8) is boxed in: both squares in front are taken and it cannot jump.
         Board board = Board.fromRows(
                 ".l......",
                 "d.d.....",
@@ -134,7 +132,7 @@ class RulesTest {
     @Test
     void resigningGivesTheWinToTheOtherPlayer() {
         Game game = Game.start("g");
-        game.resign(); // Dark is to move, so Dark resigns
+        game.resign();
         assertEquals(Game.Status.LIGHT_WON, game.getStatus());
         assertTrue(game.legalMoves().isEmpty());
     }
@@ -142,7 +140,6 @@ class RulesTest {
     @Test
     void illegalPathIsRejected() {
         Game game = Game.start("g");
-        // Sideways / two squares forward without a capture.
         assertEquals(null, game.findLegalMove(List.of(sq(5, 0), sq(3, 2))));
         assertEquals(null, game.findLegalMove(List.of(sq(5, 0), sq(5, 2))));
     }

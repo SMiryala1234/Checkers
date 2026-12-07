@@ -33,8 +33,6 @@ button {
   font: inherit;
 }
 
-/* ---------- Start screen ---------- */
-
 .start {
   min-height: 100vh;
   display: flex;
@@ -67,8 +65,6 @@ button {
   font-size: 20px;
   border-radius: 12px;
 }
-
-/* ---------- Buttons ---------- */
 
 .btn {
   padding: 12px 22px;
@@ -103,8 +99,6 @@ button {
 .btn-primary:hover:not(:disabled) {
   background: #f0b84c;
 }
-
-/* ---------- Game layout ---------- */
 
 .game {
   min-height: 100vh;
@@ -239,8 +233,6 @@ button {
   flex: 1;
 }
 
-/* ---------- Board ---------- */
-
 .board {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
@@ -337,8 +329,6 @@ button {
   right: 4px;
 }
 
-/* ---------- Pieces ---------- */
-
 .piece {
   position: relative;
   z-index: 1;
@@ -389,8 +379,6 @@ button {
   }
 }
 
-/* ---------- Game over ---------- */
-
 .result-overlay {
   position: absolute;
   inset: 0;
@@ -422,8 +410,6 @@ button {
     opacity: 0;
   }
 }
-
-/* ---------- Small screens: panel goes under the board ---------- */
 
 @media (max-width: 900px) {
   .game {

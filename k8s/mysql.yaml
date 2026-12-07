@@ -1,4 +1,3 @@
-# MySQL: a password Secret, a volume for the data, one pod, and a Service named "mysql".
 apiVersion: v1
 kind: Secret
 metadata:
@@ -26,7 +25,7 @@ metadata:
 spec:
   replicas: 1
   strategy:
-    type: Recreate   # never run two MySQL pods on the same volume
+    type: Recreate
   selector:
     matchLabels:
       app: mysql
